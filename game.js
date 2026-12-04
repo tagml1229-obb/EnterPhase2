@@ -864,5 +864,22 @@ function showRules(fromSelect) {
   document.getElementById('closeRules').onclick = fromSelect ? showStageSelect : closeModal;
 }
 
+function showWelcome() {
+  openModal(`<h2>용사님, 2페이즈 들어갑니다!</h2>
+    <div class="chat"><b>팀장:</b> 보스기획팀 입사를 환영해. 우리 게임 보스 AI가 좋다고 소문났지?<br>
+    사실 그거… <b>우리가 직접 조종하는 거야.</b></div>
+    <p><b>목표: 유저 파티에게 아슬아슬하게 져 주세요.</b></p>
+    <ul>
+      <li>🃏 매 턴 <b>패턴 카드</b>를 골라 공격할 칸을 클릭하고 <b>실행 ▶</b></li>
+      <li>⚡ 카드의 <b>공격속도</b>가 유저의 <b>반응속도</b>보다 빠르면 맞고, 아니면 피합니다</li>
+      <li>💀 유저를 <b>죽이면 실패</b>, 보스가 쓰러지면 클리어</li>
+      <li>📊 <b>긴장감·쾌적함·자연스러움</b>을 잘 관리해서 ⭐을 모으세요</li>
+      <li>🔍 숨겨진 반응속도와 습관은 싸우면서 <b>관찰 노트</b>에 밝혀집니다</li>
+    </ul>
+    <div class="btnrow"><button class="ghost" id="moreRules">자세한 규칙</button><button id="startBtn">출근하기 ▶</button></div>`);
+  document.getElementById('moreRules').onclick = () => showRules(true);
+  document.getElementById('startBtn').onclick = showStageSelect;
+}
+
 startStage(0);
-showStageSelect();
+showWelcome();
