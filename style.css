@@ -101,3 +101,35 @@ button.ghost { background: #2c2838; color: #ece8f4; font-weight: 500; }
   #deck { grid-template-columns: repeat(2, 1fr); }
   header h1 { font-size: 17px; }
 }
+
+/* ---- v2: multi-stage / party ---- */
+.m { color: #7d7690; font-weight: 400; font-size: 11px; }
+#p2mark { position: absolute; top: 0; bottom: 0; border-left: 2px dashed #fff9; }
+.cell .mini { position: absolute; left: 10%; right: 10%; bottom: 6%; height: 4px; background: #0008; border-radius: 2px; overflow: hidden; }
+.cell .mini > div { height: 100%; background: #4cc38a; }
+.cell .mini.low > div { background: #ff8a3d; }
+.cell .guard { position: absolute; top: 2px; right: 4px; font-size: 12px; }
+#starList { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.7; }
+.hero-box { border-top: 1px solid #2c2838; padding: 8px 0 6px; }
+.hero-box:first-child { border-top: 0; padding-top: 0; }
+.hero-box .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.hero-box .top b { color: #4cc38a; }
+.hero-box.dead .top b { color: #ff8a9b; }
+.hero-box .role { color: #a9a2bb; font-size: 11px; }
+.hero-box ul { margin: 4px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.55; }
+.hero-box .pub { color: #ece8f4; } .hero-box .hid { color: #6d6680; } .hero-box .new { color: #ffcf5c; }
+.common { font-size: 12px; color: #a9a2bb; margin-top: 6px; }
+.common ul { padding-left: 18px; margin: 4px 0; }
+.status-pill { display: inline-block; background: #2c2838; border-radius: 10px; padding: 1px 8px; margin-left: 6px; font-size: 12px; color: #ece8f4; }
+.status-pill.warn { background: #6b1f2c; }
+.stage-list { display: flex; flex-direction: column; gap: 8px; }
+.stage-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #15131c; border: 1px solid #2c2838; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.stage-item:hover { border-color: #ffcf5c88; }
+.stage-item.locked { opacity: .4; cursor: not-allowed; }
+.stage-item .t { font-weight: 700; }
+.stage-item .d { font-size: 12px; color: #a9a2bb; }
+.stage-item .s { color: #ffcf5c; font-size: 18px; white-space: nowrap; }
+.tagx { display: inline-block; font-size: 11px; background: #2f3a5c; color: #bcd0ff; border-radius: 8px; padding: 0 6px; margin-left: 4px; }
+.tagx.new { background: #6b4b1f; color: #ffd9a0; }
+.res li.ok { color: #4cc38a; } .res li.no { color: #7d7690; }
+.box .btnrow { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
