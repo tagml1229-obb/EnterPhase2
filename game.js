@@ -64,7 +64,7 @@ const STAGES = [
     party: [
       { name: '탱탱볼', emoji: '🤺', role: '전사', hp: 45, atk: 6, range: 1, reaction: 3, reactionPublic: true, potions: 1, x: 2, y: 5,
         habits: [{ type: 'potion', at: 12, amount: 15, public: true }] },
-      { name: '명사수', emoji: '🏹', role: '궁수 · 사거리 3', hp: 30, atk: 5, range: 3, reaction: 5, reactionPublic: false, potions: 0, x: 4, y: 5,
+      { name: '명사수', emoji: '🏹', proj: '➶', role: '궁수 · 사거리 3', hp: 30, atk: 5, range: 3, reaction: 5, reactionPublic: false, potions: 0, x: 4, y: 5,
         habits: [{ type: 'learn', public: false }] },
     ],
     intro: '듀오 파티야. 둘 다 살려서 보내야 해. 한 명만 죽어도 끝이야.',
@@ -80,7 +80,7 @@ const STAGES = [
     party: [
       { name: '불꽃주먹', emoji: '🥊', role: '격투가', hp: 38, atk: 8, range: 1, reaction: 4, reactionPublic: false, potions: 1, x: 2, y: 5,
         habits: [{ type: 'potion', at: 10, amount: 12, public: false }] },
-      { name: '별빛', emoji: '🧙', role: '마법사 · 사거리 3', hp: 26, atk: 5, range: 3, reaction: 3, reactionPublic: true, potions: 0, x: 4, y: 5,
+      { name: '별빛', emoji: '🧙', proj: '✦', role: '마법사 · 사거리 3', hp: 26, atk: 5, range: 3, reaction: 3, reactionPublic: true, potions: 0, x: 4, y: 5,
         habits: [{ type: 'meteor', dmg: 14, cd: 4, public: true }] },
     ],
     intro: '여기부턴 <b>데스카운트</b>가 있어. 유저가 죽어도 몇 번은 부활해. 한 번쯤 죽였다 살리는 게 오히려 명승부가 되기도 하지. 근데 다 쓰고 또 죽이면 끝이야.',
@@ -96,9 +96,9 @@ const STAGES = [
     party: [
       { name: '철벽', emoji: '🛡️', role: '탱커', hp: 55, atk: 4, range: 1, reaction: 2, reactionPublic: true, potions: 0, x: 3, y: 4,
         habits: [{ type: 'guard', cd: 3, public: false }] },
-      { name: '폭딜', emoji: '🧙', role: '딜러 · 사거리 3', hp: 28, atk: 7, range: 3, reaction: 5, reactionPublic: false, potions: 0, x: 2, y: 5,
+      { name: '폭딜', emoji: '🧙', proj: '✦', role: '딜러 · 사거리 3', hp: 28, atk: 7, range: 3, reaction: 5, reactionPublic: false, potions: 0, x: 2, y: 5,
         habits: [{ type: 'meteor', dmg: 14, cd: 4, public: true }] },
-      { name: '천사', emoji: '😇', role: '힐러 · 사거리 2', hp: 30, atk: 3, range: 2, reaction: 4, reactionPublic: true, potions: 0, x: 4, y: 5,
+      { name: '천사', emoji: '😇', proj: '✧', role: '힐러 · 사거리 2', hp: 30, atk: 3, range: 2, reaction: 4, reactionPublic: true, potions: 0, x: 4, y: 5,
         habits: [{ type: 'heal', amount: 8, public: true }] },
     ],
     intro: '3인 파티야. 각자 스킬이 있고 정해진 방식대로 써. 힐러는 공격을 피하지 않은 턴에만 힐을 하니까, 힐러를 어떻게 다루느냐가 핵심이야.',
@@ -114,9 +114,9 @@ const STAGES = [
     party: [
       { name: '고인물탱', emoji: '🛡️', role: '탱커', hp: 50, atk: 5, range: 1, reaction: 3, reactionPublic: false, potions: 1, x: 3, y: 4,
         habits: [{ type: 'guard', cd: 3, public: false }, { type: 'potion', at: 12, amount: 15, public: true }] },
-      { name: '저격장인', emoji: '🏹', role: '궁수 · 사거리 3', hp: 30, atk: 6, range: 3, reaction: 6, reactionPublic: false, potions: 0, x: 1, y: 5,
+      { name: '저격장인', emoji: '🏹', proj: '➶', role: '궁수 · 사거리 3', hp: 30, atk: 6, range: 3, reaction: 6, reactionPublic: false, potions: 0, x: 1, y: 5,
         habits: [{ type: 'learn', public: false }] },
-      { name: '힐무새', emoji: '😇', role: '힐러 · 사거리 2', hp: 32, atk: 3, range: 2, reaction: 4, reactionPublic: false, potions: 0, x: 5, y: 5,
+      { name: '힐무새', emoji: '😇', proj: '✧', role: '힐러 · 사거리 2', hp: 32, atk: 3, range: 2, reaction: 4, reactionPublic: false, potions: 0, x: 5, y: 5,
         habits: [{ type: 'heal', amount: 10, public: true }] },
     ],
     intro: '마지막은 고인물 파티야. 정보는 거의 숨겨져 있고, <b>인내심</b>도 짧아. 18턴 안에 못 깨면 지루하다고 나가버려.',
@@ -156,6 +156,7 @@ function startStage(i) {
     busy: false, over: false,
   };
   document.getElementById('log').innerHTML = '';
+  resetUnits();
   document.getElementById('stageTitle').textContent = `STAGE ${i + 1} · ${st.name}`;
   document.getElementById('bossName').textContent = st.boss + ' 보스';
   document.getElementById('p2mark').style.left = (st.phase2 / st.bossHp * 100) + '%';
@@ -227,6 +228,118 @@ function reactText(h) {
   return `${c.length === 2 ? c.join(' 또는 ') : c.join(', ') + ' 중 하나'} <span class="m">(아직 하나로 확정 안 됨)</span>`;
 }
 
+// ================= UNITS (persistent, slide on move) =================
+let unitEls = {};
+function resetUnits() {
+  document.getElementById('units').innerHTML = '';
+  document.getElementById('fx').innerHTML = '';
+  unitEls = {};
+}
+function cellBox(x, y) {
+  const c = document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+  return { l: c.offsetLeft, t: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight };
+}
+function placeEl(el, x, y, instant) {
+  const b = cellBox(x, y);
+  if (instant) el.style.transition = 'none';
+  el.style.left = b.l + 'px'; el.style.top = b.t + 'px';
+  el.style.width = b.w + 'px'; el.style.height = b.h + 'px';
+  if (instant) { el.offsetWidth; el.style.transition = ''; }
+}
+function syncUnits() {
+  const layer = document.getElementById('units');
+  if (!unitEls.boss) {
+    const e = document.createElement('div');
+    e.className = 'u boss';
+    e.innerHTML = `<span class="body">${S.st.boss}</span>`;
+    layer.appendChild(e); unitEls.boss = e;
+    placeEl(e, BOSS_POS.x, BOSS_POS.y, true);
+  } else placeEl(unitEls.boss, BOSS_POS.x, BOSS_POS.y, true);
+  for (const h of S.heroes) {
+    let e = unitEls['h' + h.idx];
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElement('div');
+      e.className = 'u hero';
+      e.title = h.name;
+      e.innerHTML = `<span class="body">${h.emoji}</span><div class="mini"><div></div></div><span class="guard">🛡</span>`;
+      layer.appendChild(e); unitEls['h' + h.idx] = e;
+    }
+    const wasDead = e.classList.contains('dead');
+    e.classList.toggle('dead', !h.alive);
+    e.classList.toggle('guarding', h.guardActive);
+    const r = h.hp / h.max;
+    e.querySelector('.mini').classList.toggle('low', r <= 0.3);
+    e.querySelector('.mini > div').style.width = (r * 100) + '%';
+    if (h.alive) placeEl(e, h.x, h.y, fresh || wasDead);
+  }
+}
+const heroEl = h => unitEls['h' + h.idx];
+const bossEl = () => unitEls.boss;
+window.addEventListener('resize', () => { if (S) syncUnits(); });
+
+// ================= FX (placeholder effects — swap freely) =================
+const FX = {
+  layer: () => document.getElementById('fx'),
+  center(x, y) { const b = cellBox(x, y); return { x: b.l + b.w / 2, y: b.t + b.h / 2 }; },
+  spawn(cls, text, px, py) {
+    const e = document.createElement('div');
+    e.className = 'fx ' + cls; e.textContent = text;
+    e.style.left = px + 'px'; e.style.top = py + 'px';
+    this.layer().appendChild(e);
+    return e;
+  },
+  // floating text (damage, heal, MISS...)
+  float(x, y, text, cls = 'dmg') {
+    if (FAST) return;
+    const p = this.center(x, y);
+    const e = this.spawn('float ' + cls, text, p.x, p.y);
+    setTimeout(() => e.remove(), 1100);
+  },
+  // one-shot burst glyph on a tile
+  burst(x, y, glyph = '💥', big = false) {
+    if (FAST) return;
+    const p = this.center(x, y);
+    const e = this.spawn('burst' + (big ? ' big' : ''), glyph, p.x, p.y);
+    setTimeout(() => e.remove(), 600);
+  },
+  // flying glyph between two tiles (or from a pixel point)
+  async projectile(from, to, glyph, ms = 320, cls = '') {
+    if (FAST) return;
+    const a = from.px || this.center(from.x, from.y), b = this.center(to.x, to.y);
+    const e = this.spawn('proj ' + cls, glyph, a.x, a.y);
+    const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    e.style.setProperty('--rot', ang + 'deg');
+    await e.animate([{ left: a.x + 'px', top: a.y + 'px' }, { left: b.x + 'px', top: b.y + 'px' }],
+      { duration: ms, easing: 'ease-in', fill: 'forwards' }).finished;
+    e.remove();
+  },
+  // unit steps toward a tile and back (melee / boss swing)
+  async lunge(el, from, to, dist = 0.35, ms = 260) {
+    if (FAST || !el) return;
+    const a = this.center(from.x, from.y), b = this.center(to.x, to.y);
+    const dx = (b.x - a.x), dy = (b.y - a.y), n = Math.hypot(dx, dy) || 1;
+    const w = cellBox(from.x, from.y).w * dist;
+    const body = el.querySelector('.body');
+    await body.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${dx / n * w}px,${dy / n * w}px) scale(1.15)` }, { transform: 'translate(0,0)' }],
+      { duration: ms, easing: 'ease-out' }).finished;
+  },
+  shake(el) {
+    if (FAST || !el) return;
+    el.querySelector('.body').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }],
+      { duration: 300 });
+    el.animate([{ filter: 'brightness(3) saturate(0)' }, { filter: 'none' }], { duration: 250 });
+  },
+  glow(el, color) {
+    if (FAST || !el) return;
+    el.animate([{ filter: `drop-shadow(0 0 0 ${color})` }, { filter: `drop-shadow(0 0 14px ${color})` }, { filter: `drop-shadow(0 0 0 ${color})` }], { duration: 600 });
+  },
+  screenShake() {
+    if (FAST) return;
+    document.getElementById('board').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-8px,4px)' }, { transform: 'translate(7px,-5px)' }, { transform: 'translate(-4px,3px)' }, { transform: 'translate(0,0)' }], { duration: 450 });
+  },
+};
+
 // ================= RENDER =================
 function render(flash = {}) {
   const grid = document.getElementById('grid');
@@ -247,18 +360,12 @@ function render(flash = {}) {
     if (flash[k]) cell.classList.add(flash[k]);
     let html = '';
     if (qTargets.has(k)) html += `<span class="qn">${qTargets.get(k)}</span>`;
-    if (isBoss(x, y)) html += `<span class="unit boss-unit">${S.st.boss}</span>`;
-    const h = heroAt(x, y);
-    if (h) {
-      const r = h.hp / h.max;
-      html += `<span class="unit hero-unit ${flash['hurt' + h.idx] ? 'hurt' : ''}" title="${h.name}">${h.emoji}</span>`;
-      html += `<div class="mini ${r <= 0.3 ? 'low' : ''}"><div style="width:${r * 100}%"></div></div>`;
-      if (h.guardActive) html += '<span class="guard">🛡</span>';
-    }
     cell.innerHTML = html;
     if (S.selected && !isBoss(x, y) && !S.busy) cell.classList.add('clickable');
     grid.appendChild(cell);
   }
+
+  syncUnits();
 
   // deck
   const deck = document.getElementById('deck');
@@ -415,9 +522,16 @@ async function runTurn() {
 
     if (!area.some(c => alive().some(h => cheb(c, h) <= 1))) bump('natural', -6, '허공에 공격? 봐주는 티가 남');
 
+    // telegraph
+    const warn = {}; area.forEach(c => warn[key(c.x, c.y)] = 'warn');
+    render(warn); await sleep(420);
+    FX.lunge(bossEl(), BOSS_POS, { x: tx, y: ty }, 0.3, 240);
+    await sleep(140);
+
     const fl = {}; area.forEach(c => fl[key(c.x, c.y)] = 'flash');
     const targets = alive().filter(h => set.has(key(h.x, h.y)));
-    if (!targets.length) { render(fl); await sleep(450); log('  아무도 맞지 않음', 'm'); continue; }
+    if (!targets.length) { render(fl); await sleep(400); log('  아무도 맞지 않음', 'm'); continue; }
+    const fxq = [];
 
     for (const h of targets) {
       if (!h.alive) continue;
@@ -428,6 +542,7 @@ async function runTurn() {
         if (safe) {
           fl[key(h.x, h.y)] = 'dodge';
           h.x = safe.x; h.y = safe.y; h.dodged = true;
+          fxq.push(() => FX.float(h.x, h.y, '회피!', 'miss'));
           log(`  ${h.emoji} ${h.name} <b>회피!</b>`, 'd');
           bump('tension', 2, '아슬아슬한 회피');
           bump('comfort', 1, '');
@@ -444,12 +559,14 @@ async function runTurn() {
       h.hp -= dmg;
       hits[h.idx] = (hits[h.idx] || 0) + 1;
       dmgTaken[h.idx] = (dmgTaken[h.idx] || 0) + dmg;
-      fl['hurt' + h.idx] = true;
+      const hx = h.x, hy = h.y;
+      fxq.push(() => { FX.shake(heroEl(h)); FX.burst(hx, hy, '💥'); FX.float(hx, hy, '-' + dmg, 'dmg'); if (h.hp <= 0) FX.float(hx, hy, '💀', 'skull'); });
       log(`  ${h.emoji} ${h.name} 피격! -${dmg} (HP ${Math.max(0, h.hp)})`, 'h');
       bump('tension', 3, '맞았다!');
-      if (h.hp <= 0 && killHero(h)) return;
+      if (h.hp <= 0 && killHero(h)) { render(fl); fxq.forEach(f => f()); return; }
     }
-    render(fl); await sleep(600);
+    render(fl); fxq.forEach(f => f());
+    await sleep(700);
   }
 
   // turn evaluation
@@ -471,8 +588,9 @@ async function runTurn() {
   // party turn
   for (const h of S.heroes) {
     if (!h.alive) continue;
-    heroAct(h);
-    render(); await sleep(300);
+    const act = heroAct(h);
+    await animateAct(h, act);
+    render(); await sleep(act.type === 'move' || act.type === 'retreat' ? 380 : 220);
     if (S.bossHp <= 0) return endGame('win');
     if (S.phase === 1 && S.bossHp <= S.st.phase2) await enterPhase2();
   }
@@ -506,6 +624,7 @@ function revive(h) {
   }
   h.x = spot.x; h.y = spot.y; h.alive = true; h.hp = Math.ceil(h.max / 2);
   log(`✨ ${h.name} 부활! (HP ${h.hp})`, 'd');
+  setTimeout(() => { FX.float(h.x, h.y, '✨부활', 'heal'); FX.glow(heroEl(h), '#ffcf5c'); }, 50);
 }
 
 function stepToward(h, away) {
@@ -527,13 +646,47 @@ function hitBoss(h, dmg, label) {
   log(`${h.emoji} ${h.name}: ${label} 보스 -${dmg} (보스 HP ${S.bossHp})`, 's');
 }
 
+async function animateAct(h, a) {
+  if (FAST) return;
+  const el = heroEl(h);
+  switch (a.type) {
+    case 'attack':
+      if (h.range <= 1) { await FX.lunge(el, h, BOSS_POS, 0.45, 260); }
+      else await FX.projectile(h, BOSS_POS, h.proj || '➹', 300);
+      FX.shake(bossEl()); FX.burst(BOSS_POS.x, BOSS_POS.y, '💥'); FX.float(BOSS_POS.x, BOSS_POS.y, '-' + a.dmg, 'dmg');
+      break;
+    case 'meteor': {
+      const top = FX.center(BOSS_POS.x, BOSS_POS.y);
+      FX.glow(el, '#ff8a3d');
+      await FX.projectile({ px: { x: top.x - 120, y: top.y - 160 } }, BOSS_POS, '☄️', 450, 'big');
+      FX.screenShake(); FX.shake(bossEl()); FX.burst(BOSS_POS.x, BOSS_POS.y, '🔥', true); FX.float(BOSS_POS.x, BOSS_POS.y, '-' + a.dmg, 'dmg big');
+      break;
+    }
+    case 'heal':
+      FX.glow(el, '#4cc38a');
+      if (a.target !== h) await FX.projectile(h, a.target, '✚', 320, 'heal');
+      FX.glow(heroEl(a.target), '#4cc38a'); FX.float(a.target.x, a.target.y, '+' + a.amount, 'heal');
+      break;
+    case 'potion':
+      FX.glow(el, '#4cc38a'); FX.float(h.x, h.y, '🧪+' + a.amount, 'heal');
+      break;
+    case 'guard':
+      FX.glow(el, '#4cb3ff'); FX.float(h.x, h.y, '🛡 철벽', 'info');
+      break;
+    case 'retreat':
+      FX.float(h.x, h.y, '후퇴…', 'info');
+      break;
+  }
+  await sleep(120);
+}
+
 function heroAct(h) {
   const inRange = cheb(h, BOSS_POS) <= h.range;
   const pot = habit(h, 'potion');
   if (pot && h.potions > 0 && h.hp <= pot.at) {
     h.potions--; h.hp = Math.min(h.max, h.hp + pot.amount);
     log(`${h.emoji} ${h.name}: 포션 사용! (HP ${h.hp})`, 'd');
-    reveal(h, 'potion'); return;
+    reveal(h, 'potion'); return { type: 'potion', amount: pot.amount };
   }
   const heal = habit(h, 'heal');
   if (heal && !h.dodged) {
@@ -541,29 +694,30 @@ function heroAct(h) {
     if (hurt) {
       hurt.hp = Math.min(hurt.max, hurt.hp + heal.amount); S.heals++;
       log(`${h.emoji} ${h.name}: ${hurt.name} 회복 +${heal.amount} (HP ${hurt.hp})`, 'd');
-      reveal(h, 'heal'); return;
+      reveal(h, 'heal'); return { type: 'heal', target: hurt, amount: heal.amount };
     }
   }
   const guard = habit(h, 'guard');
   if (guard && h.skillCd === 0 && h.hp <= h.max / 2) {
     h.guardActive = true; h.skillCd = guard.cd + 1;
     log(`${h.emoji} ${h.name}: [철벽] 자세! 다음 보스 턴 받는 피해 절반`, 'd');
-    reveal(h, 'guard'); return;
+    reveal(h, 'guard'); return { type: 'guard' };
   }
   const ret = habit(h, 'retreat');
   if (ret && h.hp <= ret.at) {
     stepToward(h, true);
     log(`${h.emoji} ${h.name}: 공격하지 않고 거리를 벌린다`, 'm');
-    reveal(h, 'retreat'); return;
+    reveal(h, 'retreat'); return { type: 'retreat' };
   }
   const met = habit(h, 'meteor');
   if (met && h.skillCd === 0 && inRange) {
     h.skillCd = met.cd + 1;
-    hitBoss(h, met.dmg, '[메테오]!'); reveal(h, 'meteor'); return;
+    hitBoss(h, met.dmg, '[메테오]!'); reveal(h, 'meteor'); return { type: 'meteor', dmg: met.dmg };
   }
-  if (inRange) { hitBoss(h, h.atk, '공격!'); return; }
-  if (stepToward(h, false)) log(`${h.emoji} ${h.name}: 보스에게 다가간다`, 'm');
-  else log(`${h.emoji} ${h.name}: 길이 막혀 대기`, 'm');
+  if (inRange) { hitBoss(h, h.atk, '공격!'); return { type: 'attack', dmg: h.atk }; }
+  if (stepToward(h, false)) { log(`${h.emoji} ${h.name}: 보스에게 다가간다`, 'm'); return { type: 'move' }; }
+  log(`${h.emoji} ${h.name}: 길이 막혀 대기`, 'm');
+  return { type: 'wait' };
 }
 
 async function enterPhase2() {
@@ -572,6 +726,7 @@ async function enterPhase2() {
   const b = document.getElementById('banner');
   b.textContent = '용사님, 2페이즈 들어갑니다!';
   b.classList.remove('hidden');
+  FX.screenShake(); FX.shake(bossEl());
   log(`<b>2페이즈 돌입!</b> 필살기 해금, 턴당 카드 ${handSize()}장`, 's');
   bump('tension', 20, '2페이즈 연출');
   render();
