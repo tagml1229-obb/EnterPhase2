@@ -459,6 +459,7 @@ async function runTurn() {
   const repeats = S.queue.filter(q => S.lastTurnCards.has(q.card.id)).length;
   if (repeats) bump('natural', -4 * repeats, '같은 패턴 반복');
   if (S.queue.length >= 2 && repeats === 0) bump('natural', 2, '다채로운 패턴');
+  if (unused === 0 && Object.keys(hits).length === 0) bump('comfort', 2, '숨 고르기 — 공격은 거셌지만 다 피했다');
   for (const h of S.heroes) {
     if ((hits[h.idx] || 0) >= 3) bump('comfort', -8, `${h.name} 연속 경직`);
     if ((dmgTaken[h.idx] || 0) >= h.max * 0.4) bump('comfort', -10, `${h.name}에게 한 턴에 너무 큰 피해`);
@@ -700,7 +701,7 @@ function showRules(fromSelect) {
       <li>파티원은 각자 <b>정해진 습관과 스킬</b>대로만 움직입니다. 숨겨진 것은 관찰로 밝혀집니다.</li>
       <li><b>반응속도</b>는 정수 하나입니다. "4 또는 5"는 아직 둘 중 무엇인지 모른다는 뜻이에요. 속도 5 공격을 해보면 확정됩니다.</li>
       <li><b>긴장감</b>: 몰아붙일수록 ↑, 아무것도 안 하거나 파티가 여유로우면 ↓</li>
-      <li><b>쾌적함</b>: 피할 곳 없는 공격, 연속 피격, 한 턴에 큰 피해, 사망 ↓</li>
+      <li><b>쾌적함</b>: 피할 곳 없는 공격, 연속 피격, 한 턴에 큰 피해, 사망 ↓ / 카드를 전부 쓰고 아무도 안 맞으면(숨 고르기) ↑</li>
       <li><b>자연스러움</b>: 카드를 덜 쓰거나, 허공을 치거나, 같은 패턴을 반복하면 ↓</li>
       <li>별 조건은 스테이지마다 다릅니다.</li>
     </ul>
