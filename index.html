@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용사님, 2페이즈 들어갑니다!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>용사님, 2페이즈 들어갑니다!</h1>
+  <div class="sub">STAGE 1 · 숲의 수호자 그라운 <span id="phaseTag" class="phase">1페이즈</span></div>
+  <button id="helpBtn" class="ghost">규칙</button>
+</header>
+
+<main>
+  <section class="left">
+    <div class="bossbar">
+      <span>보스 HP</span>
+      <div class="hp"><div id="bossHpFill"></div></div>
+      <span id="bossHpText"></span>
+    </div>
+    <div id="grid"></div>
+    <div class="turnInfo">턴 <b id="turnNo">1</b> · 이번 턴 사용 가능 카드 <b id="handSize">2</b>장</div>
+    <div id="deck"></div>
+    <div class="queueRow">
+      <div id="queue"></div>
+      <div class="btns">
+        <button id="clearBtn" class="ghost">초기화</button>
+        <button id="runBtn">실행 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="panel">
+      <h3>유저 반응 지표</h3>
+      <div class="bar"><label>긴장감</label><div class="track"><div id="b_tension" class="fill t"></div><i></i></div><span id="v_tension"></span></div>
+      <div class="bar"><label>쾌적함</label><div class="track"><div id="b_comfort" class="fill c"></div><i></i></div><span id="v_comfort"></span></div>
+      <div class="bar"><label>자연스러움</label><div class="track"><div id="b_natural" class="fill n"></div><i></i></div><span id="v_natural"></span></div>
+      <p class="hint">점선(60) 이상으로 끝내면 별 1개씩. 쾌적함·자연스러움이 0이 되면 실패.</p>
+    </div>
+
+    <div class="panel">
+      <h3>용사: <span class="heroName">빛의검_민수</span></h3>
+      <div class="bossbar small">
+        <span>HP</span>
+        <div class="hp hero"><div id="heroHpFill"></div></div>
+        <span id="heroHpText"></span>
+      </div>
+      <div class="kv">포션 <b id="potions"></b> · 공격력 <b>7</b></div>
+      <h4>관찰 노트</h4>
+      <ul id="notes"></ul>
+    </div>
+
+    <div class="panel log">
+      <h3>전투 로그</h3>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+
+<div id="banner" class="banner hidden"></div>
+
+<div id="modal" class="modal">
+  <div class="box" id="modalBox"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
